@@ -1,0 +1,242 @@
+:root {
+  --pink-1: #fff2f6;
+  --pink-2: #ffd7e4;
+  --pink-3: #ff9eb8;
+  --pink-4: #b94b72;
+  --text: #5d314d;
+  --muted: #7c576d;
+  --cream: #fffafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--pink-1), var(--cream));
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.page-shell {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.page-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 158, 184, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 88vh;
+}
+
+.hero-card {
+  width: min(760px, 100%);
+  background: rgba(255, 250, 252, 0.9);
+  border: 1px solid rgba(185, 75, 114, 0.2);
+  border-radius: 28px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 60px rgba(185, 75, 114, 0.15);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.8rem;
+  color: var(--pink-4);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pink-4);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.flower-badge {
+  font-size: 2rem;
+  margin: 18px 0;
+  color: var(--pink-3);
+}
+
+.lead {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hero-note {
+  margin: 14px auto 0;
+  max-width: 520px;
+  color: var(--pink-4);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.content {
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255, 250, 252, 0.95);
+  border: 1px solid rgba(185, 75, 114, 0.15);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(185, 75, 114, 0.1);
+}
+
+.intro-card h2,
+.message-card h3 {
+  margin-top: 0;
+  color: var(--pink-4);
+}
+
+.intro-card p,
+.message-card p,
+.details-note {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.detail-grid article {
+  background: linear-gradient(135deg, var(--pink-1), #fff);
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.detail-grid span {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--pink-4);
+}
+
+.detail-grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--pink-3);
+  background: var(--pink-1);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+  color: var(--text);
+}
+
+.signature-card {
+  text-align: center;
+  padding-top: 16px;
+}
+
+.signature-card p {
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.signature-card strong {
+  color: var(--pink-4);
+  font-size: 1.05rem;
+}
+
+.petal {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, #ffd7e4 0%, #ff9eb8 70%);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  opacity: 0.7;
+  animation: drift 12s ease-in-out infinite;
+}
+
+.petal-a {
+  top: 80px;
+  left: -10px;
+}
+
+.petal-b {
+  top: 36%;
+  right: -12px;
+  animation-delay: 2s;
+}
+
+.petal-c {
+  bottom: 80px;
+  left: 16%;
+  animation-delay: 4s;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-45deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-35deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: auto;
+    padding-top: 8px;
+  }
+
+  .hero-card {
+    padding: 28px 18px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .page-shell {
+    padding: 12px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
